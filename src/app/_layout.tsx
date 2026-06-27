@@ -1,15 +1,20 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { VehicleProvider } from '@/context/VehicleContext';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <VehicleProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: '#0A0A0A' },
+          headerTintColor: '#FFFFFF',
+          headerTitleStyle: { fontWeight: '700', color: '#FFFFFF' },
+          contentStyle: { backgroundColor: '#0A0A0A' },
+        }}>
+        <Stack.Screen name="index" options={{ title: 'Garage' }} />
+        <Stack.Screen name="vehicle" options={{ title: 'Véhicule' }} />
+        <Stack.Screen name="climate" options={{ title: 'Climatisation' }} />
+      </Stack>
+    </VehicleProvider>
   );
 }
